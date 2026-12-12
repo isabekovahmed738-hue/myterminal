@@ -1,4 +1,4 @@
-import { net } from 'electron'
+import { httpFetch } from './http'
 import type { Candle, CandlesRequest, Instrument, Quote, QuotesRequest, QuotesResult } from '../shared/types'
 import { getDoc } from './storage'
 import { getSecret } from './secrets'
@@ -27,7 +27,7 @@ async function iss(path: string, params: Record<string, string> = {}): Promise<R
     const ac = new AbortController()
     const to = setTimeout(() => ac.abort(), 20000)
     try {
-      const r = await net.fetch(url.toString(), { headers, signal: ac.signal })
+      const r = await httpFetch(url.toString(), { headers, signal: ac.signal })
       if (r.status === 429 || r.status >= 500) throw new Error(`HTTP ${r.status}`)
       if (!r.ok) throw new Error(`MOEX ISS: HTTP ${r.status}`)
       return (await r.json()) as Record<string, IssTable>

@@ -1,4 +1,4 @@
-import { net } from 'electron'
+import { httpFetch } from './http'
 import type { NewsItem } from '../shared/types'
 import { fetchSiteNews } from './moex'
 
@@ -13,7 +13,7 @@ export async function fetchText(u: string, maxBytes = 5_000_000): Promise<string
   const ac = new AbortController()
   const to = setTimeout(() => ac.abort(), 15000)
   try {
-    const r = await net.fetch(url.toString(), { signal: ac.signal, headers: { 'User-Agent': 'MyTerminal/0.1' } })
+    const r = await httpFetch(url.toString(), { signal: ac.signal, headers: { 'User-Agent': 'MyTerminal/0.1' } })
     if (!r.ok) throw new Error(`HTTP ${r.status}`)
     const buf = Buffer.from(await r.arrayBuffer())
     if (buf.length > maxBytes) throw new Error('Response too large')
