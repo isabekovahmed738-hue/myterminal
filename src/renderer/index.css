@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; margin: 0; overflow: hidden; }
+body { @apply bg-bg0 text-txt font-sans text-[13px] select-none; }
+input, select, textarea { @apply bg-bg2 border border-line rounded px-2 py-1 text-txt outline-none select-text; }
+input:focus, select:focus, textarea:focus { @apply border-accent; }
+button { @apply outline-none; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #2a303a; border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+.btn { @apply px-2 py-1 rounded bg-bg3 hover:bg-line text-txt text-xs; }
+.btn-primary { @apply px-2 py-1 rounded bg-accent/90 hover:bg-accent text-white text-xs; }
+.btn-ghost { @apply px-2 py-1 rounded hover:bg-bg3 text-mute hover:text-txt text-xs; }
+.tab { @apply px-3 py-1.5 text-xs text-mute hover:text-txt border-b-2 border-transparent; }
+.tab-active { @apply text-txt border-accent; }
+.panel-title { @apply text-[11px] uppercase tracking-wider text-mute; }
+.up { color: #2ebd85; } .down { color: #f6465d; }
